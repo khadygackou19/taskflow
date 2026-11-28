@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { NewTask, Priority } from '../api/types';
 import { priorityLabels } from '../utils/labels';
 import { todayISO } from '../utils/dates';
@@ -21,7 +21,15 @@ export function TaskForm({ projectId, onAddTask }: TaskFormProps) {
   const [dueDate, setDueDate] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  
+  // Référence vers l'input du titre (accès au DOM sans provoquer de rendu)
+  const titleRef = useRef<HTMLInputElement>(null);
+
+  // Focus automatique au premier affichage
+  useEffect(() => {
+    titleRef.current?.focus();
+  }, []);
+
+  // Dérivé : aucun state pour les erreurs
   const titleError =
     title.trim().length < 3 ? 'Le titre doit contenir au moins 3 caractères.' : null;
   const dueDateError =
@@ -49,6 +57,7 @@ export function TaskForm({ projectId, onAddTask }: TaskFormProps) {
     setPriority('MEDIUM');
     setDueDate('');
     setSubmitted(false);
+    titleRef.current?.focus(); // prêt pour la saisie suivante
   }
 
   const inputClass = 'w-full rounded-md border border-slate-300 px-2 py-1 text-sm';
@@ -65,6 +74,7 @@ export function TaskForm({ projectId, onAddTask }: TaskFormProps) {
         </label>
         <input
           id="title"
+          ref={titleRef}
           className={inputClass}
           value={title}
           onChange={(e) => setTitle(e.target.value)}
