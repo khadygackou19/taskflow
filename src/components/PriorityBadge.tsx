@@ -1,20 +1,20 @@
 import type { Priority } from '../api/types';
+import { priorityLabels } from '../utils/labels';
 
 interface PriorityBadgeProps {
   priority: Priority;
 }
 
-const styles: Record<Priority, { label: string; className: string }> = {
-  LOW: { label: 'Basse', className: 'bg-green-100 text-green-800' },
-  MEDIUM: { label: 'Moyenne', className: 'bg-yellow-100 text-yellow-800' },
-  HIGH: { label: 'Haute', className: 'bg-red-100 text-red-800' },
+const styles: Record<Priority, string> = {
+  LOW: 'bg-slate-200 text-slate-700',
+  MEDIUM: 'bg-orange-100 text-orange-800',
+  HIGH: 'bg-red-100 text-red-800',
 };
 
 export function PriorityBadge({ priority }: PriorityBadgeProps) {
-  const { label, className } = styles[priority];
   return (
-    <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${className}`}>
-      {label}
+    <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${styles[priority]}`}>
+      {priorityLabels[priority]}
     </span>
   );
 }

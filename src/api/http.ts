@@ -15,6 +15,10 @@ interface RequestOptions {
   signal?: AbortSignal;
 }
 
+export function isAbortError(error: unknown): boolean {
+  return error instanceof DOMException && error.name === 'AbortError';
+}
+
 export async function http<T>(
   path: string,
   { method = 'GET', body, signal }: RequestOptions = {},
@@ -29,7 +33,7 @@ export async function http<T>(
     });
   } catch (error) {
     // requête annulée volontairement : on relance l'erreur telle quelle
-    if (error instanceof DOMException && error.name === 'AbortError') throw error;
+    if (isAbortError(error)) throw error;
     // serveur arrêté ou réseau coupé
     throw new HttpError(0, 'Serveur injoignable');
   }
@@ -38,10 +42,6 @@ export async function http<T>(
     throw new HttpError(response.status, `Erreur HTTP ${response.status}`);
   }
   return (await response.json()) as T;
-}
-
-export function isAbortError(error: unknown): boolean {
-  return error instanceof DOMException && error.name === 'AbortError';
 }
 
 export function getErrorMessage(error: unknown): string {

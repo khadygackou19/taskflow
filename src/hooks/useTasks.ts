@@ -20,12 +20,12 @@ export function useTasks(projectId: number, search: string) {
         setIsLoading(false);
       })
       .catch((err: unknown) => {
-        if (isAbortError(err)) return;      // requête annulée : on ignore
+        if (isAbortError(err)) return;      
         setError(getErrorMessage(err));
         setIsLoading(false);
       });
 
-    return () => controller.abort();         // nettoyage : annule la requête en cours
+    return () => controller.abort();         
   }, [projectId, search, reloadCount]);
 
   const reload = useCallback(() => setReloadCount((c) => c + 1), []);

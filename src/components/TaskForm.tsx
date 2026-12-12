@@ -1,17 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { NewTask, Priority } from '../api/types';
 import { priorityLabels } from '../utils/labels';
+import { isPriority, priorities } from '../utils/guards';
 import { todayISO } from '../utils/dates';
 
 interface TaskFormProps {
   projectId: number;
   onAddTask: (task: NewTask) => void;
-}
-
-const priorities: Priority[] = ['LOW', 'MEDIUM', 'HIGH'];
-
-function isPriority(value: string): value is Priority {
-  return (priorities as string[]).includes(value);
 }
 
 export function TaskForm({ projectId, onAddTask }: TaskFormProps) {
@@ -21,15 +16,15 @@ export function TaskForm({ projectId, onAddTask }: TaskFormProps) {
   const [dueDate, setDueDate] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  // Référence vers l'input du titre (accès au DOM sans provoquer de rendu)
+  
   const titleRef = useRef<HTMLInputElement>(null);
 
-  // Focus automatique au premier affichage
+ 
   useEffect(() => {
     titleRef.current?.focus();
   }, []);
 
-  // Dérivé : aucun state pour les erreurs
+
   const titleError =
     title.trim().length < 3 ? 'Le titre doit contenir au moins 3 caractères.' : null;
   const dueDateError =

@@ -25,7 +25,7 @@ export function Board({ projectId }: BoardProps) {
   const { tasks, isLoading, error, reload } = useTasks(projectId, debouncedQuery);
   useDocumentTitle(`TaskFlow · ${tasks.length} tâche(s)`);
 
-  // Exécute une écriture sur l'API, puis recharge la liste
+  
   async function runAction(action: () => Promise<unknown>) {
     setActionError(null);
     try {

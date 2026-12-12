@@ -1,5 +1,6 @@
 import type { Task, TaskStatus } from '../api/types';
 import { isOverdue } from '../utils/dates';
+import { isStatus, statuses } from '../utils/guards';
 import { statusLabels } from '../utils/labels';
 import { PriorityBadge } from './PriorityBadge';
 
@@ -7,12 +8,6 @@ interface TaskCardProps {
   task: Task;
   onStatusChange: (id: number, status: TaskStatus) => void;
   onDelete: (id: number) => void;
-}
-
-const statuses: TaskStatus[] = ['TODO', 'DOING', 'DONE'];
-
-function isStatus(value: string): value is TaskStatus {
-  return (statuses as string[]).includes(value);
 }
 
 export function TaskCard({ task, onStatusChange, onDelete }: TaskCardProps) {
