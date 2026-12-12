@@ -19,12 +19,12 @@ export function TaskForm({ projectId, onAddTask }: TaskFormProps) {
   
   const titleRef = useRef<HTMLInputElement>(null);
 
- 
+
   useEffect(() => {
     titleRef.current?.focus();
   }, []);
 
-
+  
   const titleError =
     title.trim().length < 3 ? 'Le titre doit contenir au moins 3 caractères.' : null;
   const dueDateError =
@@ -52,19 +52,19 @@ export function TaskForm({ projectId, onAddTask }: TaskFormProps) {
     setPriority('MEDIUM');
     setDueDate('');
     setSubmitted(false);
-    titleRef.current?.focus(); // prêt pour la saisie suivante
+    titleRef.current?.focus(); 
   }
 
-  const inputClass = 'w-full rounded-md border border-slate-300 px-2 py-1 text-sm';
+  const inputClass = 'w-full rounded-md border border-slate-300 dark:border-slate-600 px-2 py-1 text-sm';
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-2"
+      className="grid gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4 shadow-sm md:grid-cols-2"
     >
       <div className="md:col-span-2">
-        <label htmlFor="title" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="title" className="block text-sm font-medium text-slate-700 dark:text-slate-200">
           Titre *
         </label>
         <input
@@ -74,11 +74,11 @@ export function TaskForm({ projectId, onAddTask }: TaskFormProps) {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
-        {submitted && titleError && <p className="mt-1 text-xs text-red-600">{titleError}</p>}
+        {submitted && titleError && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{titleError}</p>}
       </div>
 
       <div className="md:col-span-2">
-        <label htmlFor="description" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="description" className="block text-sm font-medium text-slate-700 dark:text-slate-200">
           Description
         </label>
         <textarea
@@ -91,7 +91,7 @@ export function TaskForm({ projectId, onAddTask }: TaskFormProps) {
       </div>
 
       <div>
-        <label htmlFor="priority" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="priority" className="block text-sm font-medium text-slate-700 dark:text-slate-200">
           Priorité
         </label>
         <select
@@ -111,7 +111,7 @@ export function TaskForm({ projectId, onAddTask }: TaskFormProps) {
       </div>
 
       <div>
-        <label htmlFor="dueDate" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="dueDate" className="block text-sm font-medium text-slate-700 dark:text-slate-200">
           Échéance
         </label>
         <input
@@ -122,7 +122,7 @@ export function TaskForm({ projectId, onAddTask }: TaskFormProps) {
           value={dueDate}
           onChange={(e) => setDueDate(e.target.value)}
         />
-        {submitted && dueDateError && <p className="mt-1 text-xs text-red-600">{dueDateError}</p>}
+        {submitted && dueDateError && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{dueDateError}</p>}
       </div>
 
       <div className="md:col-span-2">

@@ -30,7 +30,7 @@ export function TaskFilters({ status, query, onStatusChange, onQueryChange }: Ta
           id="search"
           type="search"
           placeholder="Rechercher…"
-          className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm"
+          className="w-full rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
           value={text}
           onChange={(e) => setText(e.target.value)}
         />
@@ -41,7 +41,7 @@ export function TaskFilters({ status, query, onStatusChange, onQueryChange }: Ta
         </label>
         <select
           id="status-filter"
-          className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm"
+          className="w-full rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
           value={status ?? ''}
           onChange={(e) => onStatusChange(isStatus(e.target.value) ? e.target.value : null)}
         >

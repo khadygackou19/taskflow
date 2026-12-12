@@ -16,9 +16,9 @@ function Panel({ children, closeTo }: PanelProps) {
   return (
     <aside
       aria-label="Détail de la tâche"
-      className="fixed inset-y-0 right-0 z-10 w-full max-w-md overflow-y-auto border-l border-slate-200 bg-white p-5 shadow-xl"
+      className="fixed inset-y-0 right-0 z-10 w-full max-w-md overflow-y-auto border-l border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-5 shadow-xl"
     >
-      <Link to={closeTo} className="float-right text-sm text-slate-500 hover:underline">
+      <Link to={closeTo} className="float-right text-sm text-slate-500 dark:text-slate-400 hover:underline">
         Fermer ✕
       </Link>
       {children}
@@ -73,7 +73,7 @@ function TaskDetail({ projectId, taskId, closeTo }: TaskDetailProps) {
   if (isLoading || task === null) {
     return (
       <Panel closeTo={closeTo}>
-        <p className="mt-8 text-slate-500">Chargement…</p>
+        <p className="mt-8 text-slate-500 dark:text-slate-400">Chargement…</p>
       </Panel>
     );
   }
@@ -81,12 +81,12 @@ function TaskDetail({ projectId, taskId, closeTo }: TaskDetailProps) {
   return (
     <Panel closeTo={closeTo}>
       <h3 className="mt-6 text-lg font-semibold">{task.title}</h3>
-      <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-slate-600">
+      <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
         <span>{statusLabels[task.status]}</span>
         <PriorityBadge priority={task.priority} />
         <span>{task.dueDate ? `Échéance : ${formatDate(task.dueDate)}` : 'Pas d’échéance'}</span>
       </div>
-      <p className="mt-4 text-slate-700">{task.description || 'Aucune description.'}</p>
+      <p className="mt-4 text-slate-700 dark:text-slate-200">{task.description || 'Aucune description.'}</p>
 
       <h4 className="mt-6 font-semibold">Commentaires ({comments.comments.length})</h4>
       {comments.error && (
@@ -95,17 +95,17 @@ function TaskDetail({ projectId, taskId, closeTo }: TaskDetailProps) {
         </div>
       )}
       {!comments.isLoading && comments.error === null && comments.comments.length === 0 && (
-        <p className="mt-2 text-sm italic text-slate-500">Aucun commentaire.</p>
+        <p className="mt-2 text-sm italic text-slate-500 dark:text-slate-400">Aucun commentaire.</p>
       )}
       <ul className="mt-2 flex flex-col gap-3">
         {comments.comments.map((c) => (
-          <li key={c.id} className="rounded-md bg-slate-100 p-3 text-sm">
+          <li key={c.id} className="rounded-md bg-slate-100 dark:bg-slate-800/60 p-3 text-sm">
             {}
             <p className="font-medium">
               {c.user.name}{' '}
-              <span className="font-normal text-slate-500">· {formatDate(c.createdAt)}</span>
+              <span className="font-normal text-slate-500 dark:text-slate-400">· {formatDate(c.createdAt)}</span>
             </p>
-            <p className="mt-1 text-slate-700">{c.body}</p>
+            <p className="mt-1 text-slate-700 dark:text-slate-200">{c.body}</p>
           </li>
         ))}
       </ul>

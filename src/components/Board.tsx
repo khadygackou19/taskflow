@@ -12,19 +12,20 @@ import { TaskCard } from './TaskCard';
 import { TaskForm } from './TaskForm';
 import { TaskStats } from './TaskStats';
 
+
 interface BoardProps {
   projectId: number;
   status: TaskStatus | null; 
   query: string; 
+  canDelete: boolean;
   children?: ReactNode; 
 }
 
-export function Board({ projectId, status, query, children }: BoardProps) {
+export function Board({ projectId, status, query, canDelete, children }: BoardProps) {
   const [actionError, setActionError] = useState<string | null>(null);
-  const { tasks, isLoading, error, reload } = useTasks(projectId, { q: query, status });
+  const { tasks, isLoading, error, reload } = useTasks(projectId, query);
   useDocumentTitle(`TaskFlow · ${tasks.length} tâche(s)`);
 
-  // Exécute une écriture sur l'API, puis recharge la liste
   async function runAction(action: () => Promise<unknown>) {
     setActionError(null);
     try {
@@ -44,13 +45,14 @@ export function Board({ projectId, status, query, children }: BoardProps) {
   }
 
   function handleDeleteTask(id: number) {
+    if (!canDelete) return; 
     const task = tasks.find((t) => t.id === id);
     if (!task) return;
     if (!window.confirm(`Supprimer la tâche « ${task.title} » ?`)) return;
     void runAction(() => deleteTask(id));
   }
 
-  
+ 
   const visibleStatuses = status === null ? statuses : [status];
   const showColumns = error === null && !(isLoading && tasks.length === 0);
 
@@ -61,9 +63,9 @@ export function Board({ projectId, status, query, children }: BoardProps) {
       {children}
 
       {actionError && <ErrorMessage message={actionError} />}
-      {error && <ErrorMessage message={error.message} onRetry={reload} />}
+      {error && <ErrorMessage message={error} onRetry={reload} />}
       {isLoading && tasks.length === 0 && error === null && (
-        <p className="text-center text-slate-500">Chargement…</p>
+        <p className="text-center text-slate-500 dark:text-slate-400">Chargement…</p>
       )}
 
       {showColumns && (
@@ -80,6 +82,7 @@ export function Board({ projectId, status, query, children }: BoardProps) {
                     task={task}
                     onStatusChange={handleStatusChange}
                     onDelete={handleDeleteTask}
+                    canDelete={canDelete}
                   />
                 ))}
               </Column>

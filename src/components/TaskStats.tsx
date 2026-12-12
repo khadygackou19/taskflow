@@ -21,9 +21,12 @@ export function TaskStats({ tasks }: TaskStatsProps) {
   return (
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
       {items.map(({ label, value }) => (
-        <div key={label} className="rounded-xl border border-slate-200 bg-white p-3 text-center shadow-sm">
-          <p className="text-2xl font-bold text-slate-900">{value}</p>
-          <p className="text-xs text-slate-500">{label}</p>
+        <div
+          key={label}
+          className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-3 text-center shadow-sm"
+        >
+          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100">{value}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{label}</p>
         </div>
       ))}
     </div>

@@ -5,7 +5,7 @@ interface ErrorMessageProps {
 
 export function ErrorMessage({ message, onRetry }: ErrorMessageProps) {
   return (
-    <div role="alert" className="rounded-md bg-red-100 p-4 text-sm text-red-800">
+    <div role="alert" className="rounded-md bg-red-100 dark:bg-red-900/40 p-4 text-sm text-red-800 dark:text-red-200">
       <p>{message}</p>
       {onRetry && (
         <button
