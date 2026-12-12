@@ -1,5 +1,6 @@
+import { Link, useLocation } from 'react-router';
 import type { Task, TaskStatus } from '../api/types';
-import { isOverdue } from '../utils/dates';
+import { formatDate, isOverdue } from '../utils/dates';
 import { isStatus, statuses } from '../utils/guards';
 import { statusLabels } from '../utils/labels';
 import { PriorityBadge } from './PriorityBadge';
@@ -11,15 +12,25 @@ interface TaskCardProps {
 }
 
 export function TaskCard({ task, onStatusChange, onDelete }: TaskCardProps) {
+  const location = useLocation();
+
   return (
     <article className="rounded-lg border border-slate-200 bg-white p-3 shadow-sm">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="font-medium text-slate-900">{task.title}</h3>
+        <h3 className="font-medium text-slate-900">
+          {/* On conserve les filtres (?status=…&q=…) en ouvrant le détail */}
+          <Link
+            to={{ pathname: `/projects/${task.projectId}/tasks/${task.id}`, search: location.search }}
+            className="hover:underline"
+          >
+            {task.title}
+          </Link>
+        </h3>
         <PriorityBadge priority={task.priority} />
       </div>
       <p className="mt-1 text-sm text-slate-600">{task.description}</p>
       <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
-        <span>{task.dueDate ? `Échéance : ${task.dueDate}` : 'Pas d’échéance'}</span>
+        <span>{task.dueDate ? `Échéance : ${formatDate(task.dueDate)}` : 'Pas d’échéance'}</span>
         {isOverdue(task) && (
           <span className="rounded-full bg-red-600 px-2 py-0.5 font-medium text-white">
             En retard
